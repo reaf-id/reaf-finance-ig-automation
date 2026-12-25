@@ -38,8 +38,5 @@ jobs:
           git add log.json
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "log posting" || exit 0
           git push
-      - if: always()
-        run: if [ "$(date +%u)" = "1" ]; then python refresh.py; fi
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          GH_TOKEN: ${{ secrets.GH_PAT }}
+      # Legacy refresh disabled: Unified Login SUAT renewal requires a separate flow.
+      
