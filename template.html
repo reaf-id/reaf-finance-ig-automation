@@ -12,5 +12,5 @@ function waves(t,dk){const g=w.getContext('2d');w.width=1080;w.height=H;g.fillSt
 (dk?['#0a1c36','#103059','#1b4f8c','#0d2a4e']:['#e6f0fb','#d6e7f9','#c6ddf6','#dcebfa']).forEach((c,i)=>{g.beginPath();g.moveTo(0,H);for(let x=0;x<=1096;x+=16)g.lineTo(x,H*(.66+i*.09)+Math.sin(x*.0058+t*.6+i*1.2)*46+Math.sin(x*.012-t*.4+i*2)*18-x*.12);g.lineTo(1080,H);g.fillStyle=c;g.fill();g.strokeStyle=dk?'rgba(150,205,255,.3)':'#fff';g.lineWidth=2;g.stroke()})}
 window.draw=async(d,t)=>{H=d.H;document.body.style.height=H+'px';document.body.className=(d.dk?'dk ':'')+(H>1500?'st':'');h.innerText=d.h;p.innerText=d.p;n.innerText=d.n||'';
 m.style.display=d.img?'block':'none';if(d.img&&m.dataset.i!==d.img){m.dataset.i=d.img;m.innerHTML=`<img src="img/${d.img}.png">`;await m.firstChild.decode()}
-waves(t||0,d.dk);const k=t==null?1:Math.min(1,(t%4)/.8),e=1-Math.pow(1-k,3);[h,p,m].forEach((el,i)=>{const q=Math.max(0,Math.min(1,e*1.5-i*.25));el.style.translate=`0 ${(1-q)*60}px`;el.style.opacity=(i==1?.78:1)*q});await document.fonts.ready}
+w.style.filter=`hue-rotate(${d.hue||0}deg)`;waves(t||0,d.dk);const k=t==null?1:Math.min(1,(t%4)/.8),e=1-Math.pow(1-k,3);[h,p,m].forEach((el,i)=>{const q=Math.max(0,Math.min(1,e*1.5-i*.25));el.style.translate=`0 ${(1-q)*60}px`;el.style.opacity=(i==1?.78:1)*q});await document.fonts.ready}
 </script>

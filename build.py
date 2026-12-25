@@ -8,6 +8,8 @@ for k,h,p,m,c in X:
 today=dt.date.fromisoformat(os.getenv('DATE')) if os.getenv('DATE') else dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()
 n=(today-dt.date(2027,1,1)).days
 kind,S,body=W[n%len(W)]
+exec(open('year.py').read());START=dt.date(2026,12,28);hue=0
+if today>=START: kind,S,body,hue=plan((today-START).days)
 o=f'site/{today}';shutil.rmtree('site',ignore_errors=True);os.makedirs(o)
 shutil.copytree('img','site/img',dirs_exist_ok=True)
 def music(path,sec,seed):
@@ -39,7 +41,7 @@ with sync_playwright() as p:
         for i in range(sec*30):
             j=min(i//120,len(D)-1);ff.stdin.write(shot(D[j],1920,i/30 if len(D)>1 else min(i/30,3.9)))
         ff.stdin.close();assert ff.wait()==0
-    D=[dict(h=h,p=x,img=m,dk=(j==0 or (kind=='reels' and j==2)),n=f'{j+1}/{len(S)}' if kind=='carousel' else '') for j,(h,x,m) in enumerate(S)]
+    D=[dict(hue=hue,h=h,p=x,img=m,dk=(j==0 or (kind=='reels' and j==2)),n=f'{j+1}/{len(S)}' if kind=='carousel' else '') for j,(h,x,m) in enumerate(S)]
     files=[]
     if kind=='reels':
         video(D,12,o+'/reels.mp4');shot(D[0],1920,path=o+'/cover.jpg');files=['reels.mp4']
