@@ -5,7 +5,7 @@ log=json.load(open('log.json')) if os.path.exists('log.json') else {}
 done=log.setdefault(M['date'],{})
 def call(method,path,**kw):
     kw['access_token']=TOK
-    j=requests.request(method,'https://graph.instagram.com/'+path,timeout=90,**{'params' if method=='GET' else 'data':kw}).json()
+    j=requests.request(method,'https://graph.facebook.com/v27.0/'+path,timeout=90,**{'params' if method=='GET' else 'data':kw}).json()
     if 'error' in j: raise RuntimeError(j['error'].get('message'))
     return j
 def container(**kw):
