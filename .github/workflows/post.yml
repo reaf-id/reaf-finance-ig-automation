@@ -1,0 +1,45 @@
+name: reaf-daily-post
+on:
+  schedule:
+    - cron: '7 5 * * *'   # 12.07 WIB
+  workflow_dispatch:
+    inputs:
+      publish: {description: 'Posting ke Instagram?', type: boolean, default: false}
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: reaf-post}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install playwright numpy requests
+          playwright install --with-deps chromium
+      - run: python build.py
+      - uses: actions/upload-pages-artifact@v4
+        with: {path: site}
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - if: github.event_name == 'schedule' || inputs.publish
+        run: python publish.py
+        env:
+          BASE_URL: ${{ steps.pages.outputs.page_url }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always()
+        run: |
+          test -f log.json || exit 0
+          git add log.json
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "log posting" || exit 0
+          git push
+      - if: always()
+        run: if [ "$(date +%u)" = "1" ]; then python refresh.py; fi
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
