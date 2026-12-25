@@ -1,0 +1,9 @@
+# satu slide = [judul, teks, gambar]
+W=[
+('carousel',[["4 kebiasaan\nbiar uang\ntidak bocor.","Geser untuk lihat.",None],["Catat di hari\nyang sama.","Ditunda sebentar, detailnya keburu lupa.","catat2"],["Beri batas\ntiap kategori.","Kamu jadi tahu kapan harus mengerem.","budget"],["Cek seminggu\nsekali.","Lima menit cukup untuk lihat arahnya. Simpan post ini.","charts"]],"4 kebiasaan kecil supaya uang tidak bocor. Mulai dari yang mana? #keuanganpribadi #catatkeuangan"),
+('reels',[["Uangmu\nke mana?","Sering habis tanpa terasa.",None],["Catat.\nLalu lihat.","Grafik pengeluaran per periode.","charts"],["Reaf Finance\nSolution","Link di bio.","hero"]],"Lihat ke mana uangmu pergi. Link di bio. #catatkeuangan #reaffinance"),
+('single',[["Satu tap,\nsaldo\ntersembunyi.","Buka catatan di tempat umum tanpa waswas.","hero_mask"]],"Fitur kecil yang berguna: sembunyikan saldo. #reaffinance"),
+('carousel',[["Catat dari\nfoto struk.","Geser untuk caranya.",None],["1. Foto\nstruknya.","Buka menu Catat, lalu pilih Kamera.",None],["2. Cek\nhasilnya.","Nominal dan deskripsi diisi AI. Pastikan sudah benar.","scan"],["3. Simpan.","Selesai. Simpan post ini.",None]],"Cara catat pengeluaran dari foto struk. #reaffinance #tipskeuangan"),
+('reels',[["Malas\nmengetik?","Tanya saja.",None],["AI Copilot.","Ringkas pengeluaran bulan ini.","ai"],["Reaf Finance\nSolution","Link di bio.","hero"]],"Tanya AI soal catatanmu. #reaffinance #catatkeuangan"),
+('single',[["Gajian bukan\ntanggal 1?","Periode catatan bisa mengikuti tanggal gajianmu.","hero"]],"Atur periode sesuai siklus gajimu. #reaffinance"),
+('carousel',[["Rekap\nmingguan.","3 pertanyaan sebelum Senin.",None],["Apa yang\npaling besar?","Lihat kategori teratas.","charts"],["Masih sesuai\nbudget?","Bandingkan target dengan realisasi.","budget"],["Apa yang\ndiubah?","Pilih satu saja untuk minggu depan.",None]],"Rekap 3 pertanyaan. Jawabanmu apa? #keuanganpribadi")]

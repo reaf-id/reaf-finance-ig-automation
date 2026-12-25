@@ -1,0 +1,16 @@
+<meta charset="utf-8"><style>
+@font-face{font-family:J;src:url(fonts/j.woff2)}@font-face{font-family:I;src:url(fonts/i.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;overflow:hidden;font-family:I;position:relative}canvas{position:absolute;inset:0}
+#c{position:absolute;inset:0;padding:110px 90px;display:flex;flex-direction:column;justify-content:center;gap:44px;color:#0a2342}.dk #c{color:#fff}.st #c{padding:250px 90px}
+h1{font:800 92px/1.12 J;letter-spacing:-.025em}p{font:500 38px/1.5 I;opacity:.78}
+#m{border-radius:32px;overflow:hidden;box-shadow:0 36px 80px rgba(8,40,90,.28),0 0 0 2px rgba(255,255,255,.6);max-height:640px;flex-shrink:0}#m img{width:100%;display:block}
+#f{position:absolute;left:90px;right:90px;bottom:54px;display:flex;justify-content:space-between;font:500 28px I;color:#0a2342}.dk #f{color:#fff}.st #f{bottom:200px}
+</style><canvas id="w"></canvas><div id="c"><h1 id="h"></h1><p id="p"></p><div id="m"></div></div><div id="f"><span>@reaf.finance</span><span id="n"></span></div>
+<script>
+let H=1350;
+function waves(t,dk){const g=w.getContext('2d');w.width=1080;w.height=H;g.fillStyle=dk?'#030b18':'#f6f9fd';g.fillRect(0,0,1080,H);
+(dk?['#0a1c36','#103059','#1b4f8c','#0d2a4e']:['#e6f0fb','#d6e7f9','#c6ddf6','#dcebfa']).forEach((c,i)=>{g.beginPath();g.moveTo(0,H);for(let x=0;x<=1096;x+=16)g.lineTo(x,H*(.66+i*.09)+Math.sin(x*.0058+t*.6+i*1.2)*46+Math.sin(x*.012-t*.4+i*2)*18-x*.12);g.lineTo(1080,H);g.fillStyle=c;g.fill();g.strokeStyle=dk?'rgba(150,205,255,.3)':'#fff';g.lineWidth=2;g.stroke()})}
+window.draw=async(d,t)=>{H=d.H;document.body.style.height=H+'px';document.body.className=(d.dk?'dk ':'')+(H>1500?'st':'');h.innerText=d.h;p.innerText=d.p;n.innerText=d.n||'';
+m.style.display=d.img?'block':'none';if(d.img&&m.dataset.i!==d.img){m.dataset.i=d.img;m.innerHTML=`<img src="img/${d.img}.png">`;await m.firstChild.decode()}
+waves(t||0,d.dk);const k=t==null?1:Math.min(1,(t%4)/.8),e=1-Math.pow(1-k,3);[h,p,m].forEach((el,i)=>{const q=Math.max(0,Math.min(1,e*1.5-i*.25));el.style.translate=`0 ${(1-q)*60}px`;el.style.opacity=(i==1?.78:1)*q});await document.fonts.ready}
+</script>
