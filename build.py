@@ -1,4 +1,4 @@
-import glob,os,json,shutil,wave,subprocess,datetime as dt
+import glob,hashlib,os,json,shutil,wave,subprocess,datetime as dt
 import numpy as np
 from playwright.sync_api import sync_playwright
 exec(open('week.py').read()); exec(open('bank.py').read())
@@ -47,6 +47,13 @@ with sync_playwright() as p:
     if not os.path.exists(clip):
         clip=None
         if kind=='reels' and today.weekday()==4 and 0<=n//7<len(demos): clip,top=demos[n//7],True   # tiap demo sekali saja
+    if not clip and today>=START and today.weekday() in(1,4):   # klip sendiri di media/klip, tiap file sekali
+        LG=json.load(open('log.json')) if os.path.exists('log.json') else {}
+        K={hashlib.md5(open(f,'rb').read()).hexdigest():f for f in sorted(glob.glob('media/klip/*')) if f.lower().endswith(('.mp4','.mov'))}
+        c=LG.get(str(today),{}).get('clip')
+        if c not in K:c=next((x for x in K if x not in {v.get('clip') for v in LG.values()}),None)
+        if c:
+            clip=K[c];LG.setdefault(str(today),{})['clip']=c;json.dump(LG,open('log.json','w'),indent=1)
     if os.path.exists(pj): D[0]['photo']=pj
     if clip:
         kind='reels';files=['reels.mp4']
