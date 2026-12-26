@@ -1,4 +1,4 @@
-name: ambil-media
+name: buat-foto
 on:
   workflow_dispatch:
     inputs:
@@ -15,12 +15,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests pillow
-      - run: python pexels.py
+      - run: pip install requests pillow
+      - run: python cfai.py
         env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           DAYS: ${{ inputs.days }}
       - run: |
           git add media
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m "media" || exit 0
-          git push
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com pull --rebase && git push
