@@ -1,4 +1,4 @@
-import os,json,shutil,wave,subprocess,datetime as dt
+import glob,os,json,shutil,wave,subprocess,datetime as dt
 import numpy as np
 from playwright.sync_api import sync_playwright
 exec(open('week.py').read()); exec(open('bank.py').read())
@@ -43,12 +43,25 @@ with sync_playwright() as p:
         ff.stdin.close();assert ff.wait()==0
     D=[dict(hue=hue,h=h,p=x,img=m,dk=(j==0 or (kind=='reels' and j==2)),n=f'{j+1}/{len(S)}' if kind=='carousel' else '') for j,(h,x,m) in enumerate(S)]
     files=[]
-    if kind=='reels':
+    pj=f'media/{today}.jpg';clip=f'media/{today}.mp4';demos=sorted(glob.glob('media/demo-*.mp4'));top=False
+    if not os.path.exists(clip):
+        clip=None
+        if kind=='reels' and today.weekday()==4 and 0<=n//7<len(demos): clip,top=demos[n//7],True   # tiap demo sekali saja
+    if os.path.exists(pj): D[0]['photo']=pj
+    if clip:
+        kind='reels';files=['reels.mp4']
+        pg.set_viewport_size({'width':1080,'height':1920});pg.evaluate('d=>draw(d,null)',dict(D[0],H=1920,ov=True,top=top,photo=None,p='' if top else D[0]['p']))
+        pg.screenshot(path='ov.png',omit_background=True);music('a.wav',12,n)
+        subprocess.run(['ffmpeg','-v','error','-y','-stream_loop','-1','-i',clip,'-i','ov.png','-i','a.wav','-filter_complex','[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[v];[v][1:v]overlay[o]','-map','[o]','-map','2:a','-t','12','-c:v','libx264','-preset','veryfast','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',o+'/reels.mp4'],check=True)
+        subprocess.run(['ffmpeg','-v','error','-y','-ss','2','-i',o+'/reels.mp4','-frames:v','1',o+'/cover.jpg'],check=True)
+    elif kind=='reels':
         video(D,12,o+'/reels.mp4');shot(D[0],1920,path=o+'/cover.jpg');files=['reels.mp4']
     else:
         for j,d in enumerate(D):
             files.append(f'{j+1}.jpg');shot(d,1350,path=f'{o}/{j+1}.jpg')
     video([dict(D[0],n='',p='Cek postingan terbaru.')],8,o+'/story.mp4');b.close()
+credit=json.load(open('media/credits.json')).get(str(today),'') if os.path.exists('media/credits.json') else ''
 caption=body+"\n\nCatat keuanganmu di Reaf Finance. Link di bio.\n\n#reaffinance #catatkeuangan #keuanganpribadi "+['#aturuang','#tipskeuangan','#menabung'][n%3]
+caption+=('\n'+credit) if credit else ''
 json.dump(dict(date=str(today),kind=kind,files=files,caption=caption),open('site/manifest.json','w'),ensure_ascii=False,indent=1)
 print(today,kind,files)

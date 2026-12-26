@@ -53,15 +53,20 @@ Kilas balik setahun|Lihat kategori terbesar|Hitung total tabungan|Tulis satu pel
 Siap tahun baru|Tetapkan batas baru|Simpan rekap lama|Mulai dengan catatan bersih|Satu kata untuk tahun depan?|Siapkan budget Januari""".split('\n')
 F=[("Catat dari foto struk.","Cek hasil isian AI.","scan"),("Sembunyikan saldo.","Cukup satu tap.","hero_mask"),("Semua saldo, satu layar.","Harian sampai investasi.","hero"),("Budget per kategori.","Target dan realisasi.","budget"),("Grafik arus kas.","Lihat per periode.","charts"),("Tanya AI Copilot.","Ringkas catatanmu.","ai"),("Nominal cepat.","Tap, lalu pilih kategori.","catat2"),("Periode ikut gajian.","Atur tanggalnya.","hero"),
 ("Malas ketik struk?","Foto saja, lalu cek.","scan"),("Buka app di kafe?","Saldo bisa disamarkan.","hero_mask"),("Sisa uangmu berapa?","Terlihat di Home.","hero"),("Budget hampir habis?","Cek sebelum belanja.","budget"),("Uang lari ke mana?","Buka menu Laporan.","charts"),("Bingung baca angka?","Tanya AI Copilot.","ai"),("Habis bayar, catat.","Selagi masih ingat.","catat2"),("Terbiasa pakai Excel?","Ada tabel dan ekspor Excel.","budget")]
+HK=['Resolusi ada, catatannya mana?', 'Gaji masuk, kok cepat hilang?', 'Budget cuma di angan-angan?', 'Tanggal 25 sultan, tanggal 5 bingung?', 'Ban bocor pas dompet tipis?', '“Cuma kopi kok.” Tiap hari.', 'Lebaran makin dekat, dompet siap?', 'Niat beli sabun, pulang bawa sekantong.', 'THR belum cair, wishlist sudah panjang?', 'Harga tiket mudik bikin kaget?', 'Langganan dibayar, ditonton enggak?', 'Habis Lebaran, saldo ikut pamit?', 'Checkout jam 2 pagi lagi?', 'Ongkos kecil, kok jadinya besar?', 'Sudah April, resolusimu apa kabar?', '“Pesan saja deh, lagi capek.”', 'Tagihan listrik bikin kaget?', 'Cicilan numpuk, lupa mana duluan?', '“Bayar nanti” terasa gratis, ya?', 'Mau nabung, tapi buat apa?', 'Nabung semangat, minggu kedua hilang?', 'Receh di mana-mana, totalnya berapa?', 'Sampingan jalan, uangnya ke mana?', 'Bulan ini ramai, bulan depan?', 'Uang sekolah datang barengan?', 'Sakit itu mahal. Sudah siap?', 'Setengah tahun lewat. Sampai mana?', '“Tadi siapa yang bayar?”', 'Undangan datang bertubi-tubi?', 'Gaji naik, kok tetap pas-pasan?', 'Diskon 50%, tetap keluar uang.', 'Ada yang minta OTP? Stop.', 'FOMO investasi, sudah paham?', '“Pasti untung,” katanya. Yakin?', 'Nota garansi entah di mana?', 'Motor minta servis di akhir bulan?', 'Mi instan lagi malam ini?', 'Gaji pertama, langsung habis?', 'Akhir bulan, saldo tinggal doa?', 'Niat mencatat, hari ketiga lupa?', 'Tiga bulan lagi tutup tahun. Siap?', 'Uang masuk banyak, sisanya mana?', 'Lemari penuh, “nggak punya baju”?', 'Mau berbagi, tapi sering terlewat?', 'Keranjang penuh jelang 11.11?', 'Tahun depan mau lebih rapi?', 'Catatan sama saldo bank beda?', 'Bisa sehari tanpa jajan?', 'Kebutuhan rumah datang dadakan?', 'Liburan seru, pulangnya pusing?', 'Uangmu setahun ini cerita apa?', 'Tahun baru, dompet baru?']
+import json
+FEAT=json.load(open('features.json'))
 def plan(n):
-    w=(n//7)%len(T);d=n%7;t,a,b,c,q,x=T[w].split('|');fh,fp,fi=F[w%len(F)]
+    w=(n//7)%len(T);d=n%7;t,a,b,c,q,x=T[w].split('|');ft=FEAT[(w+12)%len(FEAT)];fh,fp,fi=ft[1],ft[2],f'f_{ft[0]}_a'
+    k=HK[w]
     cta=["Reaf Finance\nSolution","Link di bio.","hero"]
     kind,S,cap=[
-     ('carousel',[[t+".","Geser untuk 3 langkahnya.",None],[a+".","Langkah 1",None],[b+".","Langkah 2",None],[c+".","Langkah 3. Simpan post ini.",None]],f"{t}: tiga langkah yang bisa dicoba minggu ini. Simpan biar tidak lupa."),
-     ('reels',[[t+".","Tonton sebentar.",None],[a+".","",None],cta],f"{a}. Sudah kamu lakukan?"),
+     ('carousel',[[k,t+": geser untuk 3 langkahnya.",None],[a+".","Langkah 1",None],[b+".","Langkah 2",None],[c+".","Langkah 3. Simpan post ini.",None]],f"{k} Relate? Coba tiga langkah ini, lalu simpan biar tidak lupa."),
+     ('reels',[[k,"Kamu juga?",None],[a+".","",None],cta],f"{k} Mulai dari sini: {a.lower()}. Sudah pernah coba?"),
      ('single',[[b+".",t,None]],f"{b}. Bagikan ke teman yang perlu."),
      ('single',[[q,"Jawab di komentar.",None]],f"{q} Tulis di komentar."),
      ('reels',[[c+".",t,None],[fh,fp,fi],cta],f"{c}. Coba mulai hari ini."),
-     ('single',[[fh,fp,fi]],f"{fh} {fp}"),
+     ('carousel',[[fh,fp,fi],['Caranya.',ft[3]+'.',f'f_{ft[0]}_b']],f"{fh} {fp} Caranya: {ft[3]}. Simpan biar tidak lupa."),
      ('single',[[x+".","Tantangan minggu ini.",None]],f"Tantangan minggu ini: {x.lower()}. Siap ikut?")][d]
-    return kind,S,cap,[0,-25,25,-45][w%4]
+    if d==4 and w<len(FEAT): kind,S,cap='reels',[[FEAT[w][1],'',None]],f'{FEAT[w][1]} {FEAT[w][2]}'
+    return kind,S,cap,dict(pal=w%4,day=d,ic='💸 🪙 🎯 🧾 📈 ✨ 🔥 🧠 ✅ 👀'.split()[(w*3+d)%10])
