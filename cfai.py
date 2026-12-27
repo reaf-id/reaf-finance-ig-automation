@@ -25,7 +25,7 @@ for x in range(int(os.getenv('DAYS') or 182)):
             redo=str(d) in C
             for coba in range(3):
                 s,t,l=(random.choice(S),random.choice(T),random.choice(L)) if redo or coba else (S[i%18],T[i*5%8],L[i*7%6])
-                r=requests.post(URL,headers=KEY,timeout=180,json={'prompt':f'Photorealistic photograph of {s} {t}, {l}, shallow depth of field, centered composition, no faces, no text, no logos','steps':6,'seed':random.randint(1,999999)})
+                r=requests.post(URL,headers=KEY,timeout=180,json={'prompt':f'Photorealistic photograph of {s} {t}, {l}, shallow depth of field, centered composition, no faces, no text, no logos','steps':6})
                 if r.status_code!=200:raise RuntimeError(f'{r.status_code} {r.text[:200]}')
                 j=r.json();im=Image.open(io.BytesIO(base64.b64decode((j.get('result') or j)['image']))).convert('RGB')
                 h=dhash(im)
